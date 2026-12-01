@@ -3,7 +3,7 @@
 - 分析日期：`2026-12-01`
 - 所属系统：格销通（独立新系统；其私有统一用户管理平台 QA 与原统一用户管理平台不互通）
 - 需求版本与发版日期：尚未确定，待后续补充（原型静态导出时间戳 `2026-11-27T11:35:52Z–11:36:07Z`，原型标签显示 `26-11-30 V1.0` / `最新 26-11-14`，含至 `2026-11-26` 的变更记录；不将原型日期当作发版日期）。
-- 知识库核查状态：**阻塞/未完成**——本会话可用工具清单当前未加载 `asynctest-kb`（以及 `asynctest-mind`、`chrome-devtools-headless`、`nexofolio`），尚未核验 AsyncTest 知识库中「格销通」「统一用户管理平台-新」两个项目的稳定 ID 与现行条目，需刷新 MCP Servers 后补查。
+- 知识库核查状态：**已完成只读实查（2026-12-01）**——通过 `asynctest-kb` `get_knowledge_overview` 核实：`格销通`（稳定项目 ID `37`）与 `统一用户管理平台-新`（稳定项目 ID `38`）目前均为 `item_count = 0`、`initialized = false`、`has_more = false`（无现行规则条目）。另 `asynctest-mind`、`nexofolio` 均已就绪，仅 `chrome-devtools-headless` 暂未出现在当前会话 MCP 清单中（不影响本阶段）。
 
 ---
 

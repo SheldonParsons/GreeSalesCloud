@@ -48,7 +48,7 @@
 | 企业腾讯文档外链（P02） | [定价明细导出样例](https://saas.docs.qq.com/sheet/DTGRBdVJnTUVBYkN5TW9iR3NI?tab=000001) | 需企业授权访问，静态原型中仅存链接，无法直读导出列顺序与明细样表 |
 | 运行时 Excel 导入模板（P04、P06） | 关联方/非关联方物料明细导入模板、关联方/非关联方批量导入模板 | 由运行时系统下载，静态资源未附带 `.xlsx` 原件；格销通 QA 定价单页面当前仍 404 |
 | 演示页面（仅背景参考） | `https://sales-platform-demo.pages.dev/...` | 用户明确仅作背景理解，严禁用于页面采样或用例操作依据 |
-| 知识库 MCP（`asynctest-kb`） | 「格销通」「统一用户管理平台-新」项目 | 本会话工具清单当前未加载任何 MCP 工具，暂未核验项目 ID 与现行条目 |
+| 知识库 MCP（`asynctest-kb`） | 「格销通」（ID `37`）、「统一用户管理平台-新」（ID `38`） | 2026-12-01 已实查确认：两项目均 `item_count = 0`、`initialized = false`，暂无现行知识条目；`asynctest-mind`/`nexofolio` 亦已就绪，仅 `chrome-devtools-headless` 暂未加载 |
 | QA 环境登记（本阶段不登录操作） | 格销通 QA：`http://gso-frontend.gso-qa/login`；私有统一用户管理平台 QA：`http://gso-rms-frontend.gso-qa/login` | 用户名 `sheldon`（口令仅存本机安全存储，不写入仓库）；当前阶段不访问 |
 
 ## 4. 脱敏核查结论
