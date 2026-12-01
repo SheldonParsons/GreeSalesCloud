@@ -43,11 +43,11 @@
 当前入口为本机 `/Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs`，支持 QA 商用管理端、商用客户端、格销通 `qa.gso` 和统一用户管理平台 `qa.gso_rms`；原 `qa.iam`、UAT 和其他系统不在此入口的已接入范围。示例：
 
 ```sh
-node /Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs qa.commercial_admin.example --browser --auto-slider
+node /Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs qa.commercial_admin.example --browser
 ```
 
 - 上方 `example` 是占位别名，运行前替换为本次账号。已登记商用账号直接使用账号引用；只有账号密码时，指定平台并加 `--credentials-file /绝对路径/账号.json`，脚本会生成账号引用。文件为本机 `0600` JSON，含 `username`、`password`；不要把实际密码或 Token 写入命令行、聊天、Git、知识库或日志。
-- 默认只交付访问 Token；`--browser` 提供商用端的同次浏览器会话，两个新平台当前仅支持 Token。新平台首次登录须先由用户确认已阅读并同意平台隐私协议，再加 `--agree-privacy`。只有本次任务已获准自动验证时才能加 `--auto-slider`；要求人工验证时不得使用它。
+- 默认只交付访问 Token；`--browser` 提供商用端的同次浏览器会话，两个新平台当前仅支持 Token。用户于 2026-12-01 确认同意这两个平台的隐私协议，并统一使用自动验证，脚本默认采用，无需逐次询问或附加选项。当次任务明确要求人工验证时不得自动登录；可加 `--manual` 使脚本停止自动验证。
 - 脚本输出身份、有效期、验证范围及 `sessionFile` 路径，文件为 `0600`。新平台和商用管理端会核对所获 Token，商用客户端仍须按实际任务独立核验。身份、浏览器登录与业务成功分别判定。
 - 同账号签发按账号及登录名串行，每个会话只复用自己有效的授权，不同会话分别签发；完整浏览器会话会检查刷新令牌是否与其他会话重复，发现重复则停止交付。签发结果不明时禁止重放，即使带 `--fresh` 也先联系支持会话。`--fresh` 仅在明确需要重新签发且没有未知结果时使用。脚本在后续调用时清理自己生成且已过期的交付副本。
 - 遇到错误时只传环境、应用、账号引用、错误码及必要的本机文件引用给支持会话，不传明文凭据。目录权限和文件权限不能隔离同一操作系统用户下的会话；其他主机不能假定能读取本机路径。
@@ -57,7 +57,7 @@ node /Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs qa.
 底层脚本的分支和历史证据如下，使用时以实际版本为准。
 
 - 底层 `qa-session.mjs` 的 `qa` / `iam` 支持密码或刷新授权，但尚未接入上述自助入口。密码方式除用户名、密码外还需要获准使用的 OAuth Basic 客户端授权、`deviceKey` 和已实际确认的 `agreementAccepted: true`；刷新方式需要该账号的刷新 Token。若平台要求人工验证，脚本会返回需人工处理。IAM 的 `uat` 未注册。
-- 2026-11-30 本机为 `qa-session.mjs` 增加 `project_password` 分支，复用 GreeProject 既有 QA 商用认证桥；需要该项目依赖和模型，不能把商用密码分支当成独立单文件。它会自动处理滑块，只有该次任务已获准时才显式设置 `allowAutomatedSlider: true`；要求人工验证的任务不得使用。指定账号的密码及客户端授权材料仍通过本机安全存储提供。
+- 2026-11-30 本机为 `qa-session.mjs` 增加 `project_password` 分支，复用 GreeProject 既有 QA 商用认证桥；需要该项目依赖和模型，不能把商用密码分支当成独立单文件。自助入口按用户的统一授权使用自动验证，要求人工验证的任务不得使用自动方式。指定账号的密码及客户端授权材料仍通过本机安全存储提供。
 - 新的本机 `/Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-session-handoff.mjs` 按单次签发关联保存完整会话和请求方文件，后续需要同次 `deviceKey`、`browserUser` 或明确要求的刷新令牌时可复用已保存记录，不必重新签发。受限目录与文件分别为 `0700`、`0600`；实际调用和错误恢复见 GreeProject 的 `docs/qa-session-handoff.md`。
 - 同日已对两个指定 QA 商用管理端账号验证密码认证返回、账号一致性和 Token 访问菜单只读接口，并将同次会话材料受限交付；QA 客户端 `primary` 已验证签发响应与账号上下文一致，尚未独立验证其只读接口和浏览器登录，其他账号不继承本次实测。分发适配器已修正为保留认证响应的原始 `tokenType`：此前将其强制转换为 `Bearer`，当前前端会进一步把它改为 `BEarer`，同一 Token 的菜单接口只读对照分别返回 HTTP 200（`Bearer`）和 500（`BEarer`）。执行会话用同一会话材料仅将类型改成小写 `bearer` 后，李博账号进入业务页面并显示真实身份；页面网络完整因果和其他账号的浏览器表现仍分别核对。
 - 2026-12-01 两个新增 QA 平台均已通过统一入口以用户提供的账号实际签发及复用 Token，返回身份与当前用户只读核对一致；未进行浏览器登录验收。
