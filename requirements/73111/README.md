@@ -13,7 +13,7 @@
 - 原始需求和原型：
   - 摹客主入口：[定价单介绍（含左侧「定价单 (19)」）](https://ued.gree.com:6060/run/prototype/k0kJHlIjamQ/AOAlmMcQT1/oEhsmcBsrde?cps=expand&ha=1&isShare=false&sr=collapse)
   - 底层静态资源：`/s3/preview/2026-11-27/fc44994e-d6ae-4294-be0a-bf6c0f15da64/*.html`（已全量提取脱敏落盘至 [sources/](sources/README.md)）
-  - 演示页面：`https://sales-platform-demo.pages.dev/hub#proto`（仅作背景理解，严禁用于页面采样或用例操作依据）
+  - 演示页面：`https://sales-platform-demo.pages.dev/hub#proto`（前端 UI 仍严禁用于 QA 页面采样或用例操作依据；用户于 `2026-12-01` 确认其内嵌红点需求说明、本页需求与 `26-10`/`26-11` 总需求为有效需求补充，已全量提取归档至 [demo-site-specs-20261201.md](sources/demo-site-specs-20261201.md)）
 - 业务目标：在格销通「财务中心」建设定价单全生命周期（关联方 / 非关联方双场景新建、物料明细/列表批量导入、审批中心多节点定价审批、列表查询/自定义列/导出、启用/禁用、驳回修改、生成报价单及 8 页签详情查看、操作日志留痕），为下游报价单提供销售指导价、客户、物料、数量及有效期五维收窄能力。
 - 本期范围与排除项：
   - **纳入**：摹客「定价单」全部 19 页（P01–P19）及在其他模块（需求总结 X01、审批中心 X02/X03、定价单操作日志 X07、报价单关联 Q01–Q22）中的轻量使用场景。
@@ -30,23 +30,22 @@
 
 ## 已确认结论与待确认问题
 
-> 原型内明确规则已整理入 [analysis.md](analysis.md)；跨页冲突、旧图未同步及 9 组真正待业务确认问题集中见 [confirmation-list.md](confirmation-list.md)。
+> 原型与演示站内嵌需求已合并整理入 [analysis.md](analysis.md)；原 9 组问题（`Q01–Q09`）经演示站红点/总需求闭环约三分之二，剩余 7 项真正待确认问题集中见 [confirmation-list.md](confirmation-list.md)。
 
 | 编号 | 规则或问题 | 状态 | 来源 / 确认人及时间 | 对用例的影响 |
 | --- | --- | --- | --- | --- |
 | C01 | 负责「定价单」全部 19 页（P01–P19）并关注跨模块轻量使用场景 | 已确认 | 用户，2026-12-01 | 确定完整测试覆盖边界与跨模块联动场景范围 |
-| C02 | 演示页面（`sales-platform-demo.pages.dev`）严禁用于页面采样或用例操作依据 | 已确认 | 用户，2026-12-01 | 用例操作依据以摹客原型及后续真实 QA 页面采样为准 |
+| C02 | 演示页面（`sales-platform-demo.pages.dev`）内嵌红点与页面需求说明纳入需求分析；但演示 UI 实现严禁用于 QA 页面采样或用例操作依据 | 已确认 | 用户，2026-12-01 | 补全大量业务规则；UI 交互与采样仍以真实 QA 为准 |
 | C03 | P02 两份腾讯文档（地区简称表、定价明细 31 列导出样例）已补充归档；仅运行时 Excel 导入模板暂待部署后下载 | 部分补齐 | 用户提供，2026-12-01；见 [external-docs-20261201.md](sources/external-docs-20261201.md) | 单号地区简称（KB/XY 6 家公司 + GL 兜底）及导出 31 列校验依据已齐备；导入模板列待部署后核对 |
-| C04 | AsyncTest KB「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）现行规则均为空（`item_count=0`，`initialized=false`） | 已核实 | `asynctest-kb` 实查，2026-12-01 | 暂无历史既定规则约束，首版规则以原型及本次澄清结论为准 |
-| Q01 | 本期 V1.0 是否含「衍生单挂接原始定价单」及「联动账期」前端是否展示 | 待澄清 | [confirmation-list.md#q01](confirmation-list.md) | 决定新建表单字段、五维校验及详情展示用例 |
-| Q02 | 非关联方·无物料编码「数量」必填性、P06 无编码导入及 P04 重复物料替换/报错口径 | 待澄清 | [confirmation-list.md#q02](confirmation-list.md) | 决定无编码创建与两处批量导入异常校验用例 |
-| Q03 | 申请单价小数位数（2 位 vs 6 位）、税率下限、币种是否固定 RMB 及价格清单合计口径 | 待澄清 | [confirmation-list.md#q03](confirmation-list.md) | 决定数值边界、税率转换与详情合计验收标准 |
-| Q04 | 「生成报价单」禁用/失效显隐、驳回修改无草稿/禁改样机、草稿空行、撤回及补录编码可改次数 | 待澄清 | [confirmation-list.md#q04](confirmation-list.md) | 决定列表/详情按钮状态矩阵与驳回/补录流转用例 |
-| Q05 | 启用/禁用审批流配置与下游报价单禁用/撤回是否释放定价单占量 | 待澄清 | [confirmation-list.md#q05](confirmation-list.md) | 决定启停链路及跨模块额度回写用例 |
-| Q06 | 「外部单号 / 外部系统编号」与「价格基准单编号」在凯邦/新元及手工新建下的展示边界 | 待澄清 | [confirmation-list.md#q06](confirmation-list.md) | 决定双账套表单及列表字段差异用例 |
-| Q07 | 审批单价含税口径纠偏、会签末位通过者留空取值及审批中 `admin` 兜底权限是否移除 | 待澄清 | [confirmation-list.md#q07](confirmation-list.md) | 决定多节点/会签审批定价结果与权限用例 |
-| Q08 | 无价格权限导出空列/详情合计隐藏、价格清单搜索字段、关联报价单列及编辑基准单状态限制 | 待澄清 | [confirmation-list.md#q08](confirmation-list.md) | 决定权限隔离与详情 8 页签检索/展示用例 |
-| Q09 | 定价单操作日志（X07）实际动作范围与删除未提交草稿时的单号/前后值记录 | 待澄清 | [confirmation-list.md#q09](confirmation-list.md) | 决定系统日志留痕验收用例 |
+| C04 | AsyncTest KB「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）现行规则均为空（`item_count=0`，`initialized=false`） | 已核实 | `asynctest-kb` 实查，2026-12-01 | 暂无历史既定规则约束，首版规则以原型、演示站需求说明及本次澄清为准 |
+| C05 | 演示站内嵌 20 条定价单红点说明、列表/新建/详情页需求及日志/审批/报价联动总需求已全量归档并闭环原 Q01–Q09 中 16 项子问题（含无衍生单、税率 `0.01~99.99`、固定 RMB、禁用置灰、驳回删草稿/禁改样机、无编码可多次补码且挂报价禁改、双账套外部单号/基准单号、操作日志 6 类动作等） | 已归档 | [demo-site-specs-20261201.md](sources/demo-site-specs-20261201.md)，2026-12-01 | 大幅明确双账套/双场景、总公司并集禁提、客户/产品弹窗范围与生命周期用例依据 |
+| 待澄清 1 | 申请单价小数位数是 **2 位**还是 **6 位** | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定单价输入/导入数值边界用例 |
+| 待澄清 2 | 详情价格清单底部合计：按行单价直接加总，还是按「有数量行 × 批复单价」 | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定详情价格清单表尾合计计算断言 |
+| 待澄清 3 | 新建批量导入遇重复物料按「报错拦截」还是「覆盖替换」；列表导入本期是否支持非关联方无编码 | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定 P04/P06 导入异常与覆盖用例 |
+| 待澄清 4 | 下游报价单被「禁用」或审批中「撤回」时，占用的定价单数量是否释放 | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定跨模块数量占用/释放边界用例 |
+| 待澄清 5 | 同节点会签「前一人填价、后一人留空通过」时，批复价取前一人还是上一节点 | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定会签多审批人定价回写用例 |
+| 待澄清 6 | 保存草稿校验松紧（空物料行能否保存）及删除无单号草稿的操作日志单号记法 | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定草稿保存与操作日志留痕用例 |
+| 待澄清 7 | 6 项小边界（无价格权限导出删列/空列、联动账期详情显隐、编辑基准单状态限制、节点缺人 admin 兜底、客户弹窗国内限制与样机否漏斗、价格清单搜索框个数） | 待澄清 | [confirmation-list.md](confirmation-list.md) | 决定权限/字段/弹窗边角细节用例 |
 
 ## 产物入口
 
@@ -57,8 +56,9 @@
   - [第 4 批摘录（P11–P19）](sources/prototype-text/batch4-detail-and-tabs.md)
   - [跨模块轻量关联摘录（X01–X03/X07/Q01–Q22）](sources/prototype-text/cross-module-references.md)
   - [外部腾讯文档补充摘录（地区简称与导出 31 列样例）](sources/external-docs-20261201.md)
+  - [演示站内嵌需求说明补充摘录（红点 + 本页 + 总需求）](sources/demo-site-specs-20261201.md)
 - 需求分析：[analysis.md](analysis.md)（含 19 页读取覆盖表与跨页冲突清单 D01–D10）
-- 集中澄清清单：[confirmation-list.md](confirmation-list.md)（Q01–Q09）
+- 集中澄清清单：[confirmation-list.md](confirmation-list.md)（精简后 7 项待确认 + 原 Q01–Q09 已闭环留痕）
 - 用例：尚未编写（停点限制，待澄清与版本信息补充后按 `context/test-cases.md` v1.2 编写）
 - 执行：未执行（QA 定价单当前 404，本阶段未授权登录或操作 QA）
 - 缺陷：暂无
@@ -68,20 +68,21 @@
 
 - **本阶段完成**：
   1. 在 `requirements/73111/` 完成建档；
-  2. 完成摹客「定价单」全部 19 页（P01–P19）及跨模块关联页底层静态 Axure HTML、`data.js` 与全部关键内嵌图片（含 SVG 内嵌位图）的精读、脱敏与分批落盘；
-  3. 已通过 `asynctest-kb` 核实「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）身份，当前均为空库（`item_count=0`，`initialized=false`）；
-  4. 输出结构化需求分析（含 19 页覆盖表与 D01–D10 跨页图文冲突清单）及 9 项业务待确认问题（Q01–Q09）。
+  2. 完成摹客「定价单」全部 19 页（P01–P19）及跨模块关联页精读脱敏落盘，并补充归档 2 份 P02 腾讯文档；
+  3. 按用户补充指示，全量提取演示站内嵌 20 条定价单红点说明、列表/新建/详情本页需求与 `26-10`/`26-11` 总需求（最新至 `2026-11-25`），闭环了原澄清清单中的 16 项子问题；
+  4. 已通过 `asynctest-kb` 核实「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）身份，当前均为空库（`item_count=0`，`initialized=false`）；
+  5. 更新结构化需求分析（含 D01–D10 解决状态）与精简后的 7 项待确认清单。
 - **未完成 / 阻塞**：
   1. P04/P06 运行时 Excel 导入模板无法从静态原型直读（QA 定价单当前仍 404）；
-  2. 版本号、发版日期及 Q01–Q09 待用户/产品澄清；
+  2. 版本号、发版日期及精简后的 7 项业务待确认问题待用户/产品澄清；
   3. `chrome-devtools-headless` 暂未出现在当前会话 MCP 清单中（不影响本阶段，进入 QA 页面采样前再核对/刷新）。
 - **下一步**：
-  1. 用户针对 [confirmation-list.md](confirmation-list.md)（Q01–Q09）一次性答复确认，并补充版本号与发版日期（如有）；
+  1. 用户针对 [confirmation-list.md](confirmation-list.md) 剩余 7 个问题答复确认（或转产品确认），并补充版本号与发版日期（如有）；
   2. 待澄清闭环并获用户授权后，通过已就绪的 `asynctest-mind` 编写正式思维导图用例（QA 定价单就绪且刷新 `chrome-devtools-headless` 后可定向采样）。
 
 ## 流程复盘
 
 | 日期 / 阶段 | 有效做法或实际问题 | 证据入口及影响 | 建议调整 / 后续验证 |
 | --- | --- | --- | --- |
-| 2026-12-01 / 需求分析 | 【有效做法】通过摹客预览 API 定位底层静态 Axure HTML、`data.js` 及 SVG 内嵌位图，一次覆盖全部 19 页可见/隐藏动态面板、表格与图片，避免了手动点切动态面板漏读；并通过跨模块全文检索发现了 `Q03`/`X01`/`X07` 中直接约束定价单的隐含规则（如无审批流拦截导入建单、报价单占量释放口径与日志串单）。 | [sources/README.md](sources/README.md)、[analysis.md](analysis.md) | 后续同类摹客 Axure 工程均优先用静态 HTML + `data.js` + 内嵌位图解包全量提取，并与关联模块交叉检索。 |
-| 2026-12-01 / 需求分析 | 【实际问题与当阶段纠正】初版误把延迟加载的 MCP 服务（`asynctest-kb` / `asynctest-mind` / `nexofolio`）当成未加载而报阻塞，经立即复核 `<mcp_servers>` 清单并通过 `call_mcp_tool` 补查完成；仅 `chrome-devtools-headless` 确未在当前会话加载。另静态原型存在多处旧图/文案冲突（D01–D10）及 2 份不可直读腾讯文档外链。 | [analysis.md](analysis.md#三原型跨页冲突与新旧图文差异清单)、[confirmation-list.md](confirmation-list.md) | 核查 MCP 工具可用性时须同时检查 eager 工具与 lazy MCP 清单，避免误报阻塞。 |
+| 2026-12-01 / 需求分析 | 【有效做法】通过摹客预览 API 定位底层静态 Axure HTML、`data.js` 及 SVG 内嵌位图，一次覆盖全部 19 页可见/隐藏动态面板、表格与图片；并进一步提取演示站 SPA bundle 内嵌的全部红点需求说明与总需求，直接消除了原澄清清单中约 2/3 的疑问，避免用已明文写清的问题打扰业务。 | [sources/README.md](sources/README.md)、[demo-site-specs-20261201.md](sources/demo-site-specs-20261201.md)、[confirmation-list.md](confirmation-list.md) | 后续同系列格销通需求（若有 `sales-platform-demo.pages.dev` 演示站）应区分「演示 UI（禁作采样断言）」与「内嵌红点/本页/总需求文档（需纳入需求阅读）」，在初次分析阶段即一并提取交叉核对。 |
+| 2026-12-01 / 需求分析 | 【实际问题与当阶段纠正】1）初版误把延迟加载的 MCP 服务当成未加载而报阻塞，已立即通过 `call_mcp_tool` 补查完成；2）首轮严格跳过演示站导致漏读其内嵌红点需求说明，经用户指出后已全量补提并重整分析与澄清清单。 | [analysis.md](analysis.md)、[confirmation-list.md](confirmation-list.md) | 核查 MCP 须同时查 eager 与 lazy 清单；对「不可用于 UI 采样」的参考站点，仍需确认其是否承载结构化文字需求文档。 |
