@@ -40,15 +40,15 @@
 
 2026-11-30 用户调整为**其他会话直接调用统一脚本**，只有出错、结果不明或脚本不支持时再联系[Token 支持会话](codex://threads/01a21aca-3f50-7581-9355-b963fb76bb87)。原 2026-11-27 的转交和回传授权仍适用于需要协助的请求。账号、角色和菜单权限问题仍由上方的 QA 统一用户管理平台专责会话处理；自助获取 Token 不自动授权业务测试或权限变更。
 
-当前入口为本机 `/Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs`，支持 QA 商用管理端 `qa.commercial_admin.<别名>` 和客户端 `qa.commercial_client.<别名>`；IAM、UAT 和其他系统不在此入口的已接入范围。示例：
+当前入口为本机 `/Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs`，支持 QA 商用管理端、商用客户端、格销通 `qa.gso` 和统一用户管理平台 `qa.gso_rms`；原 `qa.iam`、UAT 和其他系统不在此入口的已接入范围。示例：
 
 ```sh
 node /Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs qa.commercial_admin.example --browser --auto-slider
 ```
 
-- 上方 `example` 是占位别名，运行前替换为本次账号。已登记账号直接使用账号引用；只有账号密码时，可把目标写成 `qa.commercial_admin` 或 `qa.commercial_client`，加 `--credentials-file /绝对路径/账号.json`，脚本会生成账号引用。文件为本机 `0600` JSON，含 `username`、`password`，客户端授权仍取同应用本机配置。不要把实际密码或 Token 写入命令行、聊天、Git、知识库或日志。
-- 默认只交付访问 Token；`--browser` 交付同次 `deviceKey`、`browserUser` 和刷新 Token，供获授权的浏览器会话使用。新签发使用既有自动滑块桥，只有本次任务已获准时才能加 `--auto-slider`；要求人工验证时不得使用它。
-- 脚本输出身份、有效期、验证范围及 `sessionFile` 路径，文件为 `0600`；管理端会对可复用 Token 做只读菜单检查，客户端仍须按实际任务独立核验。身份、浏览器登录与业务成功分别判定。
+- 上方 `example` 是占位别名，运行前替换为本次账号。已登记商用账号直接使用账号引用；只有账号密码时，指定平台并加 `--credentials-file /绝对路径/账号.json`，脚本会生成账号引用。文件为本机 `0600` JSON，含 `username`、`password`；不要把实际密码或 Token 写入命令行、聊天、Git、知识库或日志。
+- 默认只交付访问 Token；`--browser` 提供商用端的同次浏览器会话，两个新平台当前仅支持 Token。新平台首次登录须先由用户确认已阅读并同意平台隐私协议，再加 `--agree-privacy`。只有本次任务已获准自动验证时才能加 `--auto-slider`；要求人工验证时不得使用它。
+- 脚本输出身份、有效期、验证范围及 `sessionFile` 路径，文件为 `0600`。新平台和商用管理端会核对所获 Token，商用客户端仍须按实际任务独立核验。身份、浏览器登录与业务成功分别判定。
 - 同账号签发按账号及登录名串行，每个会话只复用自己有效的授权，不同会话分别签发；完整浏览器会话会检查刷新令牌是否与其他会话重复，发现重复则停止交付。签发结果不明时禁止重放，即使带 `--fresh` 也先联系支持会话。`--fresh` 仅在明确需要重新签发且没有未知结果时使用。脚本在后续调用时清理自己生成且已过期的交付副本。
 - 遇到错误时只传环境、应用、账号引用、错误码及必要的本机文件引用给支持会话，不传明文凭据。目录权限和文件权限不能隔离同一操作系统用户下的会话；其他主机不能假定能读取本机路径。
 
@@ -60,6 +60,7 @@ node /Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-token.mjs qa.
 - 2026-11-30 本机为 `qa-session.mjs` 增加 `project_password` 分支，复用 GreeProject 既有 QA 商用认证桥；需要该项目依赖和模型，不能把商用密码分支当成独立单文件。它会自动处理滑块，只有该次任务已获准时才显式设置 `allowAutomatedSlider: true`；要求人工验证的任务不得使用。指定账号的密码及客户端授权材料仍通过本机安全存储提供。
 - 新的本机 `/Users/sheldon/Documents/GithubProject/GreeProject/scripts/qa-session-handoff.mjs` 按单次签发关联保存完整会话和请求方文件，后续需要同次 `deviceKey`、`browserUser` 或明确要求的刷新令牌时可复用已保存记录，不必重新签发。受限目录与文件分别为 `0700`、`0600`；实际调用和错误恢复见 GreeProject 的 `docs/qa-session-handoff.md`。
 - 同日已对两个指定 QA 商用管理端账号验证密码认证返回、账号一致性和 Token 访问菜单只读接口，并将同次会话材料受限交付；QA 客户端 `primary` 已验证签发响应与账号上下文一致，尚未独立验证其只读接口和浏览器登录，其他账号不继承本次实测。分发适配器已修正为保留认证响应的原始 `tokenType`：此前将其强制转换为 `Bearer`，当前前端会进一步把它改为 `BEarer`，同一 Token 的菜单接口只读对照分别返回 HTTP 200（`Bearer`）和 500（`BEarer`）。执行会话用同一会话材料仅将类型改成小写 `bearer` 后，李博账号进入业务页面并显示真实身份；页面网络完整因果和其他账号的浏览器表现仍分别核对。
+- 2026-12-01 两个新增 QA 平台均已通过统一入口以用户提供的账号实际签发及复用 Token，返回身份与当前用户只读核对一致；未进行浏览器登录验收。
 - 商用端的标准 OAuth 刷新分支仍需 `GREE_QA_OAUTH_ROUTES` 中可信的令牌与 OIDC 用户信息地址、客户端和账号主体映射，以及该账号的刷新 Token；机密客户端还需客户端密钥。不能据脚本支持推断商用平台已支持这套标准刷新协议。
 - 2026-11-27 核对 NexoFolio 商用订单管理系统测试环境的“获取业务订单系统 OAuth 令牌”：保存的历史观察中，刷新场景使用 `refreshToken` 查询参数和含 `grantType`、`requestTime` 的 JSON 请求体；该接口另有 Basic 请求头观察，其是否适用于本账号刷新尚未确认。字段关联、客户端授权、必填性和刷新策略仍未确认。这与当前脚本的表单刷新及 OIDC 身份回读方式不同，不能把观察直接当成已确认的续期契约或写入可执行路由。已查到的管理端 `getUserInfoForConsult/{id}` 按指定用户 ID 查询，并非已确认的当前令牌主体接口；该刷新流程的成功签发及身份回读均未验证。
 - 脚本返回的是认证会话，不自动证明浏览器已登录或账号具备业务权限；被测流程要求真实单点登录时仍按该流程执行，不用 Token 注入替代。
