@@ -15,6 +15,7 @@
 | [第 3 批：生命周期与下游](prototype-text/batch3-lifecycle-and-downstream.md) | P07–P10 | 启用禁用定价单、驳回后-修改定价单、生成报价单、审批进度-通用-定价单 |
 | [第 4 批：查看与详情全套](prototype-text/batch4-detail-and-tabs.md) | P11–P19 | 查看定价单主框架及 8 个详情页签（价格清单、基本信息、关联客户、修改记录、关联报价单、动态、文件、签审记录） |
 | [跨模块轻量关联摘录](prototype-text/cross-module-references.md) | X01–X03、X07–X08、Q01–Q22 | 需求总结变更记录、定价单操作日志、审批中心/转审/模板动作文案、报价单挂定价单五维约束与占量回写 |
+| [外部腾讯文档补充摘录](external-docs-20261201.md) | P02 两个外链 | 地区简称字母规则（6 家公司映射 + GL 兜底）、定价明细导出样例 31 列精确结构与状态空值表现 |
 
 ## 2. 19 个核心页面清单（P01–P19）
 
@@ -44,8 +45,8 @@
 
 | 类别 | 对象 / 来源 | 原因与当前边界 |
 | --- | --- | --- |
-| 企业腾讯文档外链（P02） | [定价单、报价单生成编号中地区简称字母规则](https://saas.docs.qq.com/sheet/DTEhKZ0FKZGNXb0RpRVNITXVz?tab=rbcujx) | 需企业授权访问，静态原型中仅存链接，无法直读内容 |
-| 企业腾讯文档外链（P02） | [定价明细导出样例](https://saas.docs.qq.com/sheet/DTGRBdVJnTUVBYkN5TW9iR3NI?tab=000001) | 需企业授权访问，静态原型中仅存链接，无法直读导出列顺序与明细样表 |
+| 企业腾讯文档外链（P02） | [定价单、报价单生成编号中地区简称字母规则](https://saas.docs.qq.com/sheet/DTEhKZ0FKZGNXb0RpRVNITXVz?tab=rbcujx) | **已读取归档（2026-12-01）**：用户提供截图，已脱敏转写至 [external-docs-20261201.md](external-docs-20261201.md) |
+| 企业腾讯文档外链（P02） | [定价明细导出样例](https://saas.docs.qq.com/sheet/DTGRBdVJnTUVBYkN5TW9iR3NI?tab=000001) | **已读取归档（2026-12-01）**：用户提供 `.xlsx` 样表，已提取 31 列结构至 [external-docs-20261201.md](external-docs-20261201.md) |
 | 运行时 Excel 导入模板（P04、P06） | 关联方/非关联方物料明细导入模板、关联方/非关联方批量导入模板 | 由运行时系统下载，静态资源未附带 `.xlsx` 原件；格销通 QA 定价单页面当前仍 404 |
 | 演示页面（仅背景参考） | `https://sales-platform-demo.pages.dev/...` | 用户明确仅作背景理解，严禁用于页面采样或用例操作依据 |
 | 知识库 MCP（`asynctest-kb`） | 「格销通」（ID `37`）、「统一用户管理平台-新」（ID `38`） | 2026-12-01 已实查确认：两项目均 `item_count = 0`、`initialized = false`，暂无现行知识条目；`asynctest-mind`/`nexofolio` 亦已就绪，仅 `chrome-devtools-headless` 暂未加载 |

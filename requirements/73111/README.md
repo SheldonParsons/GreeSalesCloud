@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- |
 | C01 | 负责「定价单」全部 19 页（P01–P19）并关注跨模块轻量使用场景 | 已确认 | 用户，2026-12-01 | 确定完整测试覆盖边界与跨模块联动场景范围 |
 | C02 | 演示页面（`sales-platform-demo.pages.dev`）严禁用于页面采样或用例操作依据 | 已确认 | 用户，2026-12-01 | 用例操作依据以摹客原型及后续真实 QA 页面采样为准 |
-| C03 | 2 个腾讯文档外链（地区简称表、定价明细导出样例）与运行时 Excel 模板当前无法直读 | 外部缺口 | 静态提取验证，2026-12-01 | 编号地区码校验与导入/导出模板列待外链授权或部署后补齐 |
+| C03 | P02 两份腾讯文档（地区简称表、定价明细 31 列导出样例）已补充归档；仅运行时 Excel 导入模板暂待部署后下载 | 部分补齐 | 用户提供，2026-12-01；见 [external-docs-20261201.md](sources/external-docs-20261201.md) | 单号地区简称（KB/XY 6 家公司 + GL 兜底）及导出 31 列校验依据已齐备；导入模板列待部署后核对 |
 | C04 | AsyncTest KB「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）现行规则均为空（`item_count=0`，`initialized=false`） | 已核实 | `asynctest-kb` 实查，2026-12-01 | 暂无历史既定规则约束，首版规则以原型及本次澄清结论为准 |
 | Q01 | 本期 V1.0 是否含「衍生单挂接原始定价单」及「联动账期」前端是否展示 | 待澄清 | [confirmation-list.md#q01](confirmation-list.md) | 决定新建表单字段、五维校验及详情展示用例 |
 | Q02 | 非关联方·无物料编码「数量」必填性、P06 无编码导入及 P04 重复物料替换/报错口径 | 待澄清 | [confirmation-list.md#q02](confirmation-list.md) | 决定无编码创建与两处批量导入异常校验用例 |
@@ -56,6 +56,7 @@
   - [第 3 批摘录（P07–P10）](sources/prototype-text/batch3-lifecycle-and-downstream.md)
   - [第 4 批摘录（P11–P19）](sources/prototype-text/batch4-detail-and-tabs.md)
   - [跨模块轻量关联摘录（X01–X03/X07/Q01–Q22）](sources/prototype-text/cross-module-references.md)
+  - [外部腾讯文档补充摘录（地区简称与导出 31 列样例）](sources/external-docs-20261201.md)
 - 需求分析：[analysis.md](analysis.md)（含 19 页读取覆盖表与跨页冲突清单 D01–D10）
 - 集中澄清清单：[confirmation-list.md](confirmation-list.md)（Q01–Q09）
 - 用例：尚未编写（停点限制，待澄清与版本信息补充后按 `context/test-cases.md` v1.2 编写）
@@ -71,11 +72,11 @@
   3. 已通过 `asynctest-kb` 核实「格销通」（ID `37`）与「统一用户管理平台-新」（ID `38`）身份，当前均为空库（`item_count=0`，`initialized=false`）；
   4. 输出结构化需求分析（含 19 页覆盖表与 D01–D10 跨页图文冲突清单）及 9 项业务待确认问题（Q01–Q09）。
 - **未完成 / 阻塞**：
-  1. P02 内 2 个腾讯文档外链及 P04/P06 运行时 Excel 导入模板无法从静态原型直读；
+  1. P04/P06 运行时 Excel 导入模板无法从静态原型直读（QA 定价单当前仍 404）；
   2. 版本号、发版日期及 Q01–Q09 待用户/产品澄清；
   3. `chrome-devtools-headless` 暂未出现在当前会话 MCP 清单中（不影响本阶段，进入 QA 页面采样前再核对/刷新）。
 - **下一步**：
-  1. 用户针对 [confirmation-list.md](confirmation-list.md)（Q01–Q09）一次性答复确认，并按需补充 2 份腾讯文档内容、版本号与发版日期；
+  1. 用户针对 [confirmation-list.md](confirmation-list.md)（Q01–Q09）一次性答复确认，并补充版本号与发版日期（如有）；
   2. 待澄清闭环并获用户授权后，通过已就绪的 `asynctest-mind` 编写正式思维导图用例（QA 定价单就绪且刷新 `chrome-devtools-headless` 后可定向采样）。
 
 ## 流程复盘
