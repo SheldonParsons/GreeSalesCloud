@@ -1,0 +1,33 @@
+{
+  "environment": "qa",
+  "base_url": "https://qasalescloud.gree.com",
+  "sample_kind": "synthetic",
+  "timeout_seconds": 8,
+  "consult": {
+    "id": 910001,
+    "main_code": "TEST-20261201-JS",
+    "child_code": "TEST-20261201-JS-001",
+    "status": 7
+  },
+  "material": {
+    "id": 920001,
+    "commodity_code": "TEST-MODEL-01",
+    "production_code": "0007QA",
+    "config_status": 1,
+    "status": 2,
+    "add_materials": [],
+    "reduce_materials": [
+      {"materialCode": "000035A", "quantity": "2"}
+    ]
+  },
+  "order": {
+    "order_type": "1",
+    "page": 1,
+    "size": 20,
+    "id": 930001,
+    "code": "TEST-ORDER-01",
+    "order_status": 3,
+    "total_amount": "0.30",
+    "actual_payment_amount": null
+  }
+}
